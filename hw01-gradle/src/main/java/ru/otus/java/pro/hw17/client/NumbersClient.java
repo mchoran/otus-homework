@@ -10,14 +10,6 @@ import ru.otus.java.pro.hw17.server.NumbersServer;
 
 import java.util.concurrent.TimeUnit;
 
-/*
-Клиент запрашивает последовательность от 0 до 30 и раз в секунду считает:
-currentValue = currentValue + последнееЧислоОтСервера + 1
-Число с сервера прибавляется только один раз. Если пришло несколько, берётся последнее.
-
-Сначала запустите сервер: gradlew :hw01-gradle:runHw17Server
-Затем клиент:            gradlew :hw01-gradle:runHw17Client
-*/
 public class NumbersClient {
 
     private static final Logger log = LoggerFactory.getLogger(NumbersClient.class);

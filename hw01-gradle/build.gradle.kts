@@ -145,6 +145,13 @@ tasks.register<JavaExec>("runHw17Client") {
     mainClass.set("ru.otus.java.pro.hw17.client.NumbersClient")
 }
 
+tasks.register<JavaExec>("runHw07") {
+    group = "application"
+    description = "Runs the hw07 message handler demo"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("ru.otus.java.pro.hw07.HomeWork")
+}
+
 tasks.register<JavaExec>("runHw13") {
     group = "application"
     description = "Runs the hw13 multiplication table trainer"

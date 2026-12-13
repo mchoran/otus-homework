@@ -5,12 +5,6 @@ import io.grpc.ServerBuilder;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-/*
-Сервер стримит числа firstValue + 1, firstValue + 2, ..., lastValue раз в две секунды.
-
-Запуск: gradlew :hw01-gradle:runHw17Server
-Клиент: gradlew :hw01-gradle:runHw17Client
-*/
 public class NumbersServer {
 
     public static final int PORT = 8190;
