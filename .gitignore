@@ -39,7 +39,7 @@ bin/
 .DS_Store
 
 ### Local tests ###
-hw01-gradle/src/test/
+###hw01-gradle/src/test/
 
 ### hw08 generated output ###
 outputData.json

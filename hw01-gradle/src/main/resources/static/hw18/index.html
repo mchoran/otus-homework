@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Чат, комната 1408</title>
+    <link rel="stylesheet" href="/webjars/bootstrap/css/bootstrap.min.css">
+    <script src="/webjars/sockjs-client/sockjs.min.js"></script>
+    <script src="/webjars/stomp-websocket/stomp.min.js"></script>
+    <script src="app.js"></script>
+</head>
+<body class="container py-4">
+<h1>Чат</h1>
+<p>Комната <strong>1408</strong> принимает сообщения всех остальных комнат и сама ничего не отправляет.</p>
+
+<div class="row g-2 align-items-end mb-3">
+    <div class="col-auto">
+        <label for="roomId" class="form-label">Комната</label>
+        <input id="roomId" class="form-control" value="1" autocomplete="off">
+    </div>
+    <div class="col-auto">
+        <button id="connect" class="btn btn-primary" type="button" onclick="connect()">Войти</button>
+        <button id="disconnect" class="btn btn-secondary" type="button" onclick="disconnect()" disabled>Выйти</button>
+    </div>
+</div>
+
+<p id="roomHint" class="text-muted" hidden>В комнате 1408 нельзя отправлять сообщения.</p>
+
+<div class="row g-2 align-items-end mb-3">
+    <div class="col-md-8">
+        <label for="message" class="form-label">Сообщение</label>
+        <input id="message" class="form-control" autocomplete="off" oninput="updateSendAvailability()">
+    </div>
+    <div class="col-auto">
+        <button id="send" class="btn btn-success" type="button" onclick="sendMsg()" disabled>Отправить</button>
+    </div>
+</div>
+
+<table class="table table-sm">
+    <tbody id="chatLine"></tbody>
+</table>
+</body>
+</html>
