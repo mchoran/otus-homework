@@ -1,5 +1,6 @@
 plugins {
-    id("java")
+    java
+    id("com.google.protobuf") version "0.9.4"
 }
 
 group = "ru.otus.java.pro"
@@ -45,6 +46,30 @@ dependencies {
     testImplementation("org.assertj:assertj-core:3.26.3")
     testImplementation("org.springframework.boot:spring-boot-starter-test") {
         exclude(group = "org.springframework.boot", module = "spring-boot-starter-logging")
+    }
+
+    val grpcVersion = "1.68.2"
+    implementation("io.grpc:grpc-protobuf:$grpcVersion")
+    implementation("io.grpc:grpc-stub:$grpcVersion")
+    implementation("io.grpc:grpc-netty-shaded:$grpcVersion")
+    compileOnly("org.apache.tomcat:annotations-api:6.0.53")
+}
+
+protobuf {
+    protoc {
+        artifact = "com.google.protobuf:protoc:3.25.5"
+    }
+    plugins {
+        create("grpc") {
+            artifact = "io.grpc:protoc-gen-grpc-java:1.68.2"
+        }
+    }
+    generateProtoTasks {
+        all().forEach { task ->
+            task.plugins {
+                create("grpc")
+            }
+        }
     }
 }
 
@@ -104,6 +129,20 @@ tasks.register<JavaExec>("runHw14") {
     description = "Runs the hw14 Spring Boot clients application"
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("ru.otus.java.pro.hw14.Application")
+}
+
+tasks.register<JavaExec>("runHw17Server") {
+    group = "application"
+    description = "Runs the hw17 gRPC numbers server"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("ru.otus.java.pro.hw17.server.NumbersServer")
+}
+
+tasks.register<JavaExec>("runHw17Client") {
+    group = "application"
+    description = "Runs the hw17 gRPC numbers client"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("ru.otus.java.pro.hw17.client.NumbersClient")
 }
 
 tasks.register<JavaExec>("runHw13") {
