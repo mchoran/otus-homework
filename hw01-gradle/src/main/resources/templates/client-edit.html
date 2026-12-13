@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Изменить клиента</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem auto; max-width: 40rem; }
+        label { display: block; margin-bottom: 0.8rem; }
+        input { width: 100%; max-width: 28rem; padding: 0.4rem; box-sizing: border-box; }
+        button { padding: 0.4rem 1rem; }
+        .error { color: #a40000; }
+    </style>
+</head>
+<body>
+<h1>Изменить клиента</h1>
+<p class="error" th:if="${error}" th:text="${error}"></p>
+
+<form method="post" th:action="@{/clients/{id}(id=${clientId})}" accept-charset="UTF-8">
+    <label>Имя<br>
+        <input type="text" name="name" required th:value="${name}">
+    </label>
+    <label>Адрес<br>
+        <input type="text" name="address" required th:value="${address}">
+    </label>
+    <label>Телефоны<br>
+        <input type="text" name="phones" th:value="${phones}">
+    </label>
+    <button type="submit">Сохранить</button>
+</form>
+<p><a href="/clients">К списку</a></p>
+</body>
+</html>

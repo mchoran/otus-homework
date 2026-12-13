@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Клиенты</title>
+    <style>
+        body { font-family: sans-serif; margin: 2rem auto; max-width: 56rem; }
+        label { display: block; margin-bottom: 0.8rem; }
+        input { width: 100%; max-width: 28rem; padding: 0.4rem; box-sizing: border-box; }
+        button { padding: 0.4rem 1rem; }
+        table { border-collapse: collapse; width: 100%; margin-top: 1rem; }
+        th, td { border: 1px solid #ccc; padding: 0.4rem 0.6rem; text-align: left; vertical-align: top; }
+        .error { color: #a40000; }
+        .toolbar { display: flex; justify-content: space-between; align-items: baseline; }
+        form.inline { display: inline; }
+        td form { margin: 0; }
+    </style>
+</head>
+<body>
+<div class="toolbar">
+    <h1>Клиенты</h1>
+    <p><a href="/">На главную</a></p>
+</div>
+
+<p class="error" th:if="${error}" th:text="${error}"></p>
+
+<h2>Создать клиента</h2>
+<form method="post" action="/clients" accept-charset="UTF-8">
+    <label>Имя<br>
+        <input type="text" name="name" required th:value="${name}">
+    </label>
+    <label>Адрес<br>
+        <input type="text" name="address" required th:value="${address}">
+    </label>
+    <label>Телефоны<br>
+        <input type="text" name="phones" placeholder="через запятую" th:value="${phones}">
+    </label>
+    <button type="submit">Создать</button>
+</form>
+
+<h2>Список клиентов</h2>
+<table>
+    <tr>
+        <th>Id</th>
+        <th>Имя</th>
+        <th>Адрес</th>
+        <th>Телефоны</th>
+        <th></th>
+    </tr>
+    <tr th:each="client : ${clients}">
+        <td th:text="${client.id}"></td>
+        <td th:text="${client.name}"></td>
+        <td th:text="${client.address.street}"></td>
+        <td>
+            <span th:each="phone, stat : ${client.phones}">
+                <span th:text="${phone.number}"></span><span th:if="${!stat.last}">, </span>
+            </span>
+        </td>
+        <td>
+            <a th:href="@{/clients/{id}/edit(id=${client.id})}">Изменить</a>
+            <form class="inline" method="post" th:action="@{/clients/{id}/delete(id=${client.id})}">
+                <button type="submit">Удалить</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<p th:if="${#lists.isEmpty(clients)}">Клиентов пока нет.</p>
+</body>
+</html>

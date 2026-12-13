@@ -9,7 +9,17 @@ repositories {
     mavenCentral()
 }
 
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.eclipse.jetty") {
+            useVersion("11.0.24")
+            because("hw12 targets Jetty 11")
+        }
+    }
+}
+
 dependencies {
+    implementation(platform("org.springframework.boot:spring-boot-dependencies:3.4.1"))
     implementation("com.google.guava:guava:33.6.0-jre")
     implementation("com.fasterxml.jackson.core:jackson-databind:2.18.2")
     implementation("org.postgresql:postgresql:42.7.7")
@@ -21,12 +31,26 @@ dependencies {
     implementation("org.eclipse.jetty:jetty-servlet:11.0.24")
     implementation("org.freemarker:freemarker:2.3.34")
     implementation("org.reflections:reflections:0.10.2")
+    implementation("org.springframework.boot:spring-boot-starter-web") {
+        exclude(group = "org.springframework.boot", module = "spring-boot-starter-logging")
+    }
+    implementation("org.springframework.boot:spring-boot-starter-thymeleaf") {
+        exclude(group = "org.springframework.boot", module = "spring-boot-starter-logging")
+    }
+    implementation("org.springframework.boot:spring-boot-starter-data-jdbc") {
+        exclude(group = "org.springframework.boot", module = "spring-boot-starter-logging")
+    }
+    runtimeOnly("com.h2database:h2")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testImplementation("org.assertj:assertj-core:3.26.3")
+    testImplementation("org.springframework.boot:spring-boot-starter-test") {
+        exclude(group = "org.springframework.boot", module = "spring-boot-starter-logging")
+    }
 }
 
 tasks.withType<JavaCompile> {
     options.encoding = "UTF-8"
+    options.compilerArgs.add("-parameters")
 }
 
 tasks.test {
@@ -66,6 +90,13 @@ tasks.register<JavaExec>("runHw12") {
     description = "Runs the hw12 web server with Hibernate clients"
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("ru.otus.java.pro.hw12.WebServerDemo")
+}
+
+tasks.register<JavaExec>("runHw14") {
+    group = "application"
+    description = "Runs the hw14 Spring Boot clients application"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("ru.otus.java.pro.hw14.Application")
 }
 
 tasks.register<JavaExec>("runHw13") {
