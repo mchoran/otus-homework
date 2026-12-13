@@ -92,6 +92,13 @@ tasks.register<JavaExec>("runHw12") {
     mainClass.set("ru.otus.java.pro.hw12.WebServerDemo")
 }
 
+tasks.register<JavaExec>("runHw15") {
+    group = "application"
+    description = "Runs the hw15 alternating number threads"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("ru.otus.java.pro.hw15.App")
+}
+
 tasks.register<JavaExec>("runHw14") {
     group = "application"
     description = "Runs the hw14 Spring Boot clients application"
