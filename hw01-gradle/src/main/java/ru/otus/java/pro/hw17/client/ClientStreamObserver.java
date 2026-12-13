@@ -7,10 +7,6 @@ import ru.otus.java.pro.hw17.generated.NumberResponse;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- * Хранит только последнее число от сервера. Повторно оно не учитывается:
- * клиент забирает значение и обнуляет его.
- */
 public class ClientStreamObserver implements StreamObserver<NumberResponse> {
 
     private static final Logger log = LoggerFactory.getLogger(ClientStreamObserver.class);
