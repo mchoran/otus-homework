@@ -1,14 +1,5 @@
 package ru.otus.java.pro.hw15;
 
-/*
-Два потока печатают 1..10..1..2.. по очереди.
-Первым всегда печатает поток 1.
-
-Поток 1: 1 2 3 4 5 6 7 8 9 10 9 8 7 6 5 4 3 2 1 2 3 4
-Поток 2: 1 2 3 4 5 6 7 8 9 10 9 8 7 6 5 4 3 2 1 2 3
-
-Запуск: gradlew :hw01-gradle:runHw15
-*/
 public class App {
 
     private static final int MIN = 1;
