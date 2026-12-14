@@ -41,7 +41,19 @@ dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-jdbc") {
         exclude(group = "org.springframework.boot", module = "spring-boot-starter-logging")
     }
+    implementation("org.springframework.boot:spring-boot-starter-websocket") {
+        exclude(group = "org.springframework.boot", module = "spring-boot-starter-logging")
+    }
+    implementation("org.springframework.boot:spring-boot-starter-data-r2dbc") {
+        exclude(group = "org.springframework.boot", module = "spring-boot-starter-logging")
+    }
+    implementation("io.r2dbc:r2dbc-h2")
+    implementation("org.webjars:webjars-locator-core:0.59")
+    implementation("org.webjars:sockjs-client:1.5.1")
+    implementation("org.webjars:stomp-websocket:2.3.4")
+    implementation("org.webjars:bootstrap:5.3.3")
     runtimeOnly("com.h2database:h2")
+    testImplementation("io.projectreactor:reactor-test")
     testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
     testImplementation("org.assertj:assertj-core:3.26.3")
     testImplementation("org.springframework.boot:spring-boot-starter-test") {
@@ -150,6 +162,13 @@ tasks.register<JavaExec>("runHw07") {
     description = "Runs the hw07 message handler demo"
     classpath = sourceSets["main"].runtimeClasspath
     mainClass.set("ru.otus.java.pro.hw07.HomeWork")
+}
+
+tasks.register<JavaExec>("runHw18") {
+    group = "application"
+    description = "Runs the hw18 reactive chat with room 1408"
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("ru.otus.java.pro.hw18.ChatApplication")
 }
 
 tasks.register<JavaExec>("runHw13") {
