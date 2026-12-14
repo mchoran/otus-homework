@@ -8,8 +8,6 @@ server:
 
 spring:
   autoconfigure:
-    # hw18 brings R2DBC. Without this exclude an embedded ConnectionFactory
-    # suppresses the JDBC DataSource used by hw14.
     exclude:
       - org.springframework.boot.autoconfigure.r2dbc.R2dbcAutoConfiguration
   application:
